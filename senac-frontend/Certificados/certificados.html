@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Validar Certificados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <div class="sb-profile">
+      <div class="avatar">CO</div>
+      <div class="sb-profile-info"><p class="name">Coordenador</p><p class="role">Validação</p></div>
+    </div>
+    <div class="sb-menu-icon"><span></span><span></span><span></span></div>
+    <nav class="sb-nav">
+      <a href="../Dashboard/dashboard.html" class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a href="../Cadastro/cadastro.html" class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Cadastro</a>
+      <div class="sb-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Validar Certificados</div>
+      <a href="../Historico/historico.html" class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Histórico</a>
+      <a href="../Usuarios/usuarios.html" class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Inf. do Aluno</a>
+    </nav>
+    <div class="sb-footer"><a href="../configuracoes/configuracoes.html" class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configurações</a></div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <h1>Validar Certificados</h1>
+      <p>O upload agora é feito pelo aplicativo/mobile do aluno. Aqui o coordenador apenas visualiza, aprova ou recusa.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-pad">
+        <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="#1D3E73" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 8h16"/></svg><h2>Certificados pendentes</h2></div>
+        <p class="card-desc">Selecione um certificado enviado pelo mobile para visualizar o arquivo.</p>
+        <div id="lista-certificados" class="cert-list"><p class="empty-state">Carregando certificados...</p></div>
+      </div>
+
+      <div class="card-pad">
+        <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="#1D3E73" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h2>Arquivo enviado pelo aluno</h2></div>
+        <div id="cert-detalhes" class="cert-details">
+          <p class="empty-state">Escolha um certificado pendente na lista.</p>
+        </div>
+
+        <div class="divider"></div>
+        <label class="field-label" for="motivo-recusa">Motivo da recusa <span class="req">*</span></label>
+        <select id="motivo-recusa" name="motivo-recusa">
+          <option value="">Selecione um motivo...</option>
+          <option value="Documento ilegível">Documento ilegível</option>
+          <option value="Informações incorretas">Informações incorretas</option>
+          <option value="Não atende às regras do curso">Não atende às regras do curso</option>
+          <option value="Carga horária inválida">Carga horária inválida</option>
+          <option value="Certificado duplicado">Certificado duplicado</option>
+          <option value="Outro">Outro</option>
+        </select>
+        <label class="field-label" for="obs-recusa">Observação para o aluno</label>
+        <textarea id="obs-recusa" placeholder="Descreva o motivo com mais detalhes..."></textarea>
+
+        <button class="btn btn-danger" id="btn-recusar">Confirmar recusa</button>
+        <div class="section-label">Ou, se estiver tudo certo</div>
+        <button class="btn btn-success" id="btn-aprovar">Aprovar certificado</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module" src="certificados.js"></script>
+<script type="module">
+  import APIClient from '../public/js/api-client.js';
+  document.addEventListener('DOMContentLoaded', () => APIClient.checkAuthAndRedirect());
+</script>
+</body>
+</html>

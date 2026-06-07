@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <title>Super Admin</title>
+  
+</head>
+<body>
+
+<div class="dash">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sb-profile">
+      <div class="sb-avatar-wrap">
+        <div class="avatar">SA</div>
+        <div class="sb-profile-info">
+          <p class="name">Super Admin</p>
+          <p class="role">Administrador</p>
+        </div>
+      </div>
+      <span class="badge-super">Super Admin</span>
+    </div>
+
+    <div class="sb-menu-icon"><span></span><span></span><span></span></div>
+
+    <nav class="sb-nav">
+
+      <div class="sb-section">Geral</div>
+
+      <div class="sb-item active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+
+      <div class="sb-item" data-tab="historico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Histórico
+      </div>
+
+      <div class="sb-section">Exclusivo</div>
+
+      <div class="sb-item exclusive" data-tab="criar-curso">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Criar turma
+      </div>
+
+      <div class="sb-item exclusive" data-tab="historico-turmas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/><path d="M7 3v18"/></svg>
+        Histórico de turmas
+      </div>
+
+      <div class="sb-item exclusive" data-tab="criar-coord">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Novo coordenador
+      </div>
+
+      <div class="sb-item exclusive" data-tab="gerenciar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Gerenciar usuários
+      </div>
+
+      <div class="sb-section">Sistema</div>
+
+      <div class="sb-item exclusive" data-tab="config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configurações
+      </div>
+
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-item" id="btn-logout-super" role="button" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <div class="top-bar">
+      <div class="search-wrap">
+        <input type="text" placeholder="Pesquisar...">
+      </div>
+    </div>
+
+    <!-- ── Dashboard ── -->
+    <div class="tab-panel active" id="tab-dashboard">
+      <div class="panel-header">
+        <h1>Dashboard</h1>
+        <p>Visão geral completa do sistema</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de alunos</div>
+          <div class="stat-value"></div>
+          <div class="stat-sub">+8,3% vs. mês anterior</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Coordenadores ativos</div>
+          <div class="stat-value"></div>
+          <div class="stat-sub">2 adicionados este mês</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Turmas cadastradas</div>
+          <div class="stat-value"></div>
+          <div class="stat-sub">+ novas turmas conforme banco</div>
+        </div>
+      </div>
+
+      <div class="card card-overflow">
+        <table>
+          <thead>
+            <tr><th>Matrícula</th><th>Aluno</th><th>Curso</th><th>Status</th><th>Data</th></tr>
+          </thead>
+          <tbody id="dashboard-certificados-body">
+            <tr><td colspan="5" class="td-muted">Carregando dados do banco...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Histórico ── -->
+    <div class="tab-panel" id="tab-historico">
+      <div class="panel-header">
+        <h1>Histórico</h1>
+        <p>Registro completo de atividades do sistema</p>
+      </div>
+      <div class="card card-overflow">
+        <table>
+          <thead>
+            <tr><th>Matrícula</th><th>Aluno</th><th>Curso</th><th>Certificado</th><th>Status</th><th>Data</th></tr>
+          </thead>
+          <tbody id="historico-body">
+            <tr><td colspan="6" class="td-muted">Carregando histórico do banco...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Criar turma ── -->
+    <div class="tab-panel" id="tab-criar-curso">
+      <div class="panel-header">
+        <h1>Criar turma <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Cadastre uma nova turma na plataforma</p>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="field-label" for="nome-turma">Nome da turma <span class="req">*</span></label>
+          <input type="text" id="nome-turma" placeholder="Ex: Engenharia de Software">
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="carga">Carga horária <span class="req">*</span></label>
+            <input type="text" id="carga" placeholder="Ex: 120h">
+          </div>
+          <div>
+            <label class="field-label" for="modalidade">Modalidade</label>
+            <select id="modalidade">
+              <option value="">Selecione...</option>
+              <option>Presencial</option>
+              <option>EaD</option>
+              <option>Híbrido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="area">Área do conhecimento</label>
+          <select id="area">
+            <option value="">Selecione...</option>
+            <option>Tecnologia da Informação</option>
+            <option>Administração</option>
+            <option>Saúde</option>
+            <option>Engenharia</option>
+            <option>Design</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="desc-turma">Descrição</label>
+          <textarea id="desc-turma" placeholder="Breve descrição da turma..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-limpar-turma" type="button">Limpar</button>
+          <button class="btn btn-primary" id="btn-criar-turma" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Criar turma
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Histórico de turmas ── -->
+    <div class="tab-panel" id="tab-historico-turmas">
+      <div class="panel-header">
+        <h1>Histórico de turmas criadas <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Turmas cadastradas pelo Super Admin, carregadas direto do banco</p>
+      </div>
+
+      <div class="card card-overflow">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Turma</th><th>Carga horária</th><th>Área / Modalidade</th><th>Status</th><th>Data de criação</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="turmas-body">
+            <tr><td colspan="7" class="td-muted">Carregando turmas do banco...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+    <!-- ── Alterar turma ── -->
+    <div class="tab-panel" id="tab-editar-turma">
+      <div class="panel-header">
+        <h1>Alterar turma <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Atualize as informações da turma e salve direto no banco de dados</p>
+      </div>
+
+      <div class="card">
+        <input type="hidden" id="edit-turma-id">
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="edit-turma-nome">Nome da turma <span class="req">*</span></label>
+            <input type="text" id="edit-turma-nome" placeholder="Ex: Técnico em Informática - Turma A">
+          </div>
+          <div>
+            <label class="field-label" for="edit-turma-carga">Carga horária</label>
+            <input type="number" id="edit-turma-carga" min="0" placeholder="Ex: 1200">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="edit-turma-area">Área / Modalidade</label>
+            <input type="text" id="edit-turma-area" placeholder="Ex: Tecnologia / Presencial">
+          </div>
+          <div>
+            <label class="field-label" for="edit-turma-status">Status</label>
+            <select id="edit-turma-status">
+              <option value="true">Ativa</option>
+              <option value="false">Inativa</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btn-cancelar-edicao-turma" type="button">Cancelar</button>
+          <button class="btn btn-primary" id="btn-salvar-edicao-turma" type="button">Salvar alterações</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Criar coordenador ── -->
+    <div class="tab-panel" id="tab-criar-coord">
+      <div class="panel-header">
+        <h1>Novo coordenador <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Cadastre um novo coordenador no sistema</p>
+      </div>
+
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="coord-nome">Nome <span class="req">*</span></label>
+            <input type="text" id="coord-nome" placeholder="Nome completo">
+          </div>
+          <div>
+            <label class="field-label" for="coord-email">E-mail <span class="req">*</span></label>
+            <input type="email" id="coord-email" placeholder="coordenador@email.com">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="coord-senha">Senha provisória <span class="req">*</span></label>
+            <input type="password" id="coord-senha" placeholder="Mínimo 8 caracteres">
+          </div>
+          <div>
+            <label class="field-label" for="coord-nivel">Nível de acesso</label>
+            <select id="coord-nivel">
+              <option value="">Selecione...</option>
+              <option>Coordenador padrão</option>
+              <option>Coordenador sênior</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="coord-curso">Turma vinculada</label>
+          <select id="coord-curso">
+            <option value="">Carregando turmas...</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-limpar-coord" type="button">Limpar</button>
+          <button class="btn btn-primary" id="btn-criar-coord" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            Cadastrar coordenador
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Gerenciar usuários ── -->
+    <div class="tab-panel" id="tab-gerenciar">
+      <div class="panel-header">
+        <h1>Gerenciar usuários <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Visualize e gerencie todos os usuários da plataforma</p>
+      </div>
+
+      <div class="card card-overflow">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Turma vinculada</th><th>Status</th><th>Ação</th></tr>
+          </thead>
+          <tbody id="usuarios-body">
+            <tr><td colspan="6" class="td-muted">Carregando usuários do banco...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Configurações ── -->
+    <div class="tab-panel" id="tab-config">
+      <div class="panel-header">
+        <h1>Configurações <span class="excl-tag">★ Exclusivo</span></h1>
+        <p>Configurações globais do sistema — apenas super administradores</p>
+      </div>
+
+      <div class="card">
+        <div class="card-row">
+          <div class="card-info">
+            <h3>Modo de manutenção</h3>
+            <p>Ativa o modo de manutenção para todos os usuários do sistema</p>
+          </div>
+          <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="card-row">
+          <div class="card-info">
+            <h3>Registro aberto de alunos</h3>
+            <p>Permite que novos alunos se cadastrem sem convite</p>
+          </div>
+          <label class="toggle"><input type="checkbox" checked="checked"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="card-row">
+          <div class="card-info">
+            <h3>Validação automática de certificados</h3>
+            <p>Aprova automaticamente certificados que atendam todos os critérios</p>
+          </div>
+          <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="card-row">
+          <div class="card-info">
+            <h3>Notificações por e-mail globais</h3>
+            <p>Envia notificações para todos os usuários sobre atualizações do sistema</p>
+          </div>
+          <label class="toggle"><input type="checkbox" checked="checked"><span class="toggle-slider"></span></label>
+        </div>
+  </main>
+</div>
+
+
+<script type="module" src="superADM.js"></script>
+
+<!-- ✅ Verificação de Autenticação (UMA VEZ) -->
+<script type="module">
+  import APIClient from '../public/js/api-client.js';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    APIClient.checkAuthAndRedirect();
+  });
+</script>
+</body>
+</html>

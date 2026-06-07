@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url('./bg.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-color: #1a3a6e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(245, 166, 35, 0.4);
+    border-radius: 20px;
+    padding: 40px 44px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.container h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #1a3a6e;
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    border-radius: 40px;
+    outline: none;
+    font-size: 14px;
+    font-family: "Poppins", sans-serif;
+    color: #3328b2;
+    padding: 0 48px 0 20px;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.input-box input::placeholder { color: rgba(54, 97, 183, 0.704); }
+.input-box input:focus { border-color: #f5a623; background: rgba(245, 166, 35, 0.08); }
+
+.input-box i {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f5a623;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+    font-size: 13px;
+}
+
+.remember-forgot label { display: flex; align-items: center; gap: 7px; color: rgb(56, 87, 119); cursor: pointer; }
+.remember-forgot input[type="checkbox"] { accent-color: #1a3a6e; width: 15px; height: 15px; cursor: pointer; }
+.remember-forgot a { color: #1a3a6e; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+.remember-forgot a:hover { opacity: 0.75; text-decoration: underline; }
+
+button[type="submit"] {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 40px;
+    background: #1a3a6e;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: "Poppins", sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.1s, box-shadow 0.3s;
+    box-shadow: 0 4px 18px rgba(245, 166, 35, 0.35);
+}
+
+button[type="submit"]:hover { background: #e8970f; box-shadow: 0 6px 24px rgba(245, 166, 35, 0.5); }
+button[type="submit"]:active { transform: scale(0.98); }
+button[type="submit"]:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.register-link { text-align: center; margin-top: 22px; font-size: 13px; color: rgba(48, 81, 137, 0.893); }
+.register-link a { color: #1a3a6e; font-weight: 600; text-decoration: none; transition: opacity 0.2s; }
+.register-link a:hover { opacity: 0.75; text-decoration: underline; }
+
+@media (max-width: 480px) {
+    .container { padding: 32px 24px; margin: 0 16px; border-radius: 16px; }
+}

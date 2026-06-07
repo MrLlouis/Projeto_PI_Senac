@@ -1,0 +1,29 @@
+{
+  "name": "senac-completo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema Senac completo (API + Frontend)",
+  "scripts": {
+    "install:all": "npm --prefix senac-api install && npm --prefix senac-frontend install",
+    "migrate": "npm --prefix senac-api run migrate",
+    "seed": "npm --prefix senac-api run seed",
+    "start:api": "npm --prefix senac-api start",
+    "start:front": "npm --prefix senac-frontend start",
+    "dev:api": "npm --prefix senac-api run dev",
+    "dev:front": "npm --prefix senac-frontend run dev",
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:front\"",
+    "postinstall": "npm --prefix senac-api install && npm --prefix senac-frontend install",
+    "teste:mobile": "npm --prefix senac-api run teste:mobile",
+    "start": "npm --prefix senac-api start",
+    "build": "echo \"Projeto sem build: frontend estático + API Node\"",
+    "health": "node -e \"fetch('http://localhost:3000/api/mobile/ping').then(r=>r.text()).then(console.log).catch(e=>{console.error(e.message);process.exit(1)})\"",
+    "teste:expo": "npm --prefix senac-api run teste:expo",
+    "dev:expo": "npm --prefix senac-api run dev:expo"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

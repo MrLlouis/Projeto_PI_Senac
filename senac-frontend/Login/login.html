@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Login — Senac</title>
+</head>
+<body>
+    <main class="container">
+        <h1>Senac</h1>
+
+        <form id="loginForm">
+            <div class="input-box">
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="seu@email.com"
+                    autocomplete="email"
+                    required
+                >
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input
+                    id="senha"
+                    name="senha"
+                    type="password"
+                    placeholder="Sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="remember-forgot">
+                <label for="lembrar">
+                    <input id="lembrar" name="lembrar" type="checkbox">
+                    Lembrar senha
+                </label>
+                <a href="#">Esqueci a senha</a>
+            </div>
+
+            <button type="submit" id="loginBtn">Login</button>
+            <p id="loginMessage" style="margin-top: 1rem; text-align: center; display: none;"></p>
+        </form>
+
+        <div class="register-link">
+            <p>Não tem uma conta? <a href="registro.html">Cadastre-se</a></p>
+        </div>
+    </main>
+
+<script type="module">
+import APIClient from '../public/js/api-client.js';
+
+// Se já estiver logado, redireciona para a área correta do perfil.
+// Aluno/usuário comum não usa o dashboard web; o envio de certificado é pelo mobile.
+if (APIClient.isAuthenticated()) {
+    const role = APIClient.getCurrentUser().role;
+    if (String(role).toLowerCase() === 'aluno') {
+        APIClient.clearSession();
+    } else {
+        window.location.href = APIClient.getHomePathByRole(role);
+    }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email   = document.getElementById('email').value.trim();
+    const senha   = document.getElementById('senha').value;
+    const msgEl   = document.getElementById('loginMessage');
+    const btnEl   = document.getElementById('loginBtn');
+
+    btnEl.disabled    = true;
+    btnEl.textContent = 'Entrando...';
+    msgEl.style.display = 'none';
+
+    try {
+        const response = await APIClient.login(email, senha);
+
+        if (response.error) {
+            msgEl.innerHTML     = `❌ ${response.error}`;
+            msgEl.style.color   = '#c62828';
+            msgEl.style.display = 'block';
+            btnEl.disabled      = false;
+            btnEl.textContent   = 'Login';
+            return;
+        }
+
+        const role = String(response.usuario?.role || APIClient.getCurrentUser().role || '').toLowerCase();
+        if (role === 'aluno') {
+            APIClient.clearSession();
+            msgEl.innerHTML     = 'ℹ️ Usuário/aluno envia certificados pelo aplicativo mobile. No sistema web entram apenas Coordenador e Super Admin.';
+            msgEl.style.color   = '#1D3E73';
+            msgEl.style.display = 'block';
+            btnEl.disabled      = false;
+            btnEl.textContent   = 'Login';
+            return;
+        }
+
+        msgEl.innerHTML     = '✅ Redirecionando...';
+        msgEl.style.color   = '#2e7d32';
+        msgEl.style.display = 'block';
+
+        setTimeout(() => {
+            window.location.href = APIClient.getHomePathByRole(role);
+        }, 800);
+
+    } catch (err) {
+        msgEl.innerHTML     = '❌ Erro de conexão com o servidor. Verifique se a API está rodando.';
+        msgEl.style.color   = '#c62828';
+        msgEl.style.display = 'block';
+        btnEl.disabled      = false;
+        btnEl.textContent   = 'Login';
+    }
+});
+</script>
+</body>
+</html>

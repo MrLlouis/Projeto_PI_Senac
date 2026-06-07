@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Cadastro — Senac</title>
+</head>
+<body>
+    <main class="container">
+        <h1>Senac</h1>
+
+        <form id="registerForm">
+            <div class="input-box">
+                <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    placeholder="Seu nome completo"
+                    autocomplete="name"
+                    required
+                >
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="seu@email.com"
+                    autocomplete="email"
+                    required
+                >
+                <i class='bx bxs-envelope'></i>
+            </div>
+
+            <div class="input-box">
+                <input
+                    id="senha"
+                    name="senha"
+                    type="password"
+                    placeholder="Sua senha (mínimo 6 caracteres)"
+                    autocomplete="new-password"
+                    required
+                >
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="input-box">
+                <input
+                    id="confirmaSenha"
+                    name="confirmaSenha"
+                    type="password"
+                    placeholder="Confirme sua senha"
+                    autocomplete="new-password"
+                    required
+                >
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <button type="submit" id="registerBtn">Cadastrar</button>
+            <p id="registerMessage" style="margin-top: 1rem; text-align: center; display: none;"></p>
+        </form>
+
+        <div class="register-link">
+            <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+        </div>
+    </main>
+
+<script type="module">
+import APIClient from '../public/js/api-client.js';
+
+// Se já estiver logado, redireciona direto
+if (APIClient.isAuthenticated()) {
+    window.location.href = '/Dashboard/dashboard.html';
+}
+
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const nome          = document.getElementById('nome').value.trim();
+    const email         = document.getElementById('email').value.trim();
+    const senha         = document.getElementById('senha').value;
+    const confirmaSenha = document.getElementById('confirmaSenha').value;
+    const msgEl         = document.getElementById('registerMessage');
+    const btnEl         = document.getElementById('registerBtn');
+
+    // Validações básicas
+    if (!nome || !email || !senha) {
+        msgEl.innerHTML     = '❌ Todos os campos são obrigatórios';
+        msgEl.style.color   = '#c62828';
+        msgEl.style.display = 'block';
+        return;
+    }
+
+    if (senha.length < 6) {
+        msgEl.innerHTML     = '❌ A senha deve ter no mínimo 6 caracteres';
+        msgEl.style.color   = '#c62828';
+        msgEl.style.display = 'block';
+        return;
+    }
+
+    if (senha !== confirmaSenha) {
+        msgEl.innerHTML     = '❌ As senhas não coincidem';
+        msgEl.style.color   = '#c62828';
+        msgEl.style.display = 'block';
+        return;
+    }
+
+    btnEl.disabled    = true;
+    btnEl.textContent = 'Cadastrando...';
+    msgEl.style.display = 'none';
+
+    try {
+        const response = await APIClient.register(nome, email, senha);
+
+        if (response.error) {
+            msgEl.innerHTML     = `❌ ${response.error}`;
+            msgEl.style.color   = '#c62828';
+            msgEl.style.display = 'block';
+            btnEl.disabled      = false;
+            btnEl.textContent   = 'Cadastrar';
+            return;
+        }
+
+        msgEl.innerHTML     = '✅ Cadastro realizado! Redirecionando...';
+        msgEl.style.color   = '#2e7d32';
+        msgEl.style.display = 'block';
+
+        setTimeout(() => {
+            window.location.href = '/Dashboard/dashboard.html';
+        }, 1500);
+
+    } catch (err) {
+        msgEl.innerHTML     = '❌ Erro de conexão com o servidor. Verifique se a API está rodando.';
+        msgEl.style.color   = '#c62828';
+        msgEl.style.display = 'block';
+        btnEl.disabled      = false;
+        btnEl.textContent   = 'Cadastrar';
+    }
+});
+</script>
+</body>
+</html>
